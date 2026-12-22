@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cesw7rq6xu2a"]
+
+[node name="MainMenu" type="Control" unique_id=56717962]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanelC" type="PanelContainer" parent="." unique_id=2080897789]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainMenuPanelC" type="PanelContainer" parent="MainPanelC" unique_id=2039047539]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MenuVBoxC" type="VBoxContainer" parent="MainPanelC/MainMenuPanelC" unique_id=363271489]
+layout_mode = 2
+
+[node name="NameLabel" type="Label" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=1747370364]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Label"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MountMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=1888419158]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+
+[node name="MountButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/MountMarginC" unique_id=313940091]
+layout_mode = 2
+text = "Héberger"
+
+[node name="JoinMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=935580224]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="JoinButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/JoinMarginC" unique_id=1418272461]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Rejoindre"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=1037579626]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="OptionsMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/HBoxContainer" unique_id=1680374335]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="OptionsButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/HBoxContainer/OptionsMarginC" unique_id=755074659]
+layout_mode = 2
+text = "Options"
+
+[node name="QuitMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/HBoxContainer" unique_id=347014352]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="QuitButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/HBoxContainer/QuitMarginC" unique_id=567625627]
+layout_mode = 2
+text = "Quitter"
