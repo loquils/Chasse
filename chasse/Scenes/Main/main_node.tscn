@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bjdm8gj555ddb"]
 
+[ext_resource type="Script" uid="uid://doo33eblruibf" path="res://Scripts/Main/MainNode.gd" id="1_famvt"]
 [ext_resource type="PackedScene" uid="uid://cesw7rq6xu2a" path="res://Scenes/Main/main_menu.tscn" id="1_k6iib"]
 
 [node name="MainNode" type="Node" unique_id=1755858734]
+script = ExtResource("1_famvt")
 
 [node name="MainMenuCLayer" type="CanvasLayer" parent="." unique_id=762465722]
 

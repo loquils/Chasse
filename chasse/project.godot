@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Chasse"
+run/main_scene="uid://bjdm8gj555ddb"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Reseau="*uid://bed56rv4gra6r"
 
 [display]
 
