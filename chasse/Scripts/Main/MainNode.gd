@@ -16,16 +16,12 @@ const LevelScene := preload("res://Scenes/Niveau/level.tscn")
 
 #Connect basic multiplayer signal for UI.
 func _ready() -> void:
-	multiplayer.connected_to_server.connect(MainMenuCLayer.hide)
+	multiplayer.connected_to_server.connect(ShowLobby)
 	multiplayer.connection_failed.connect(_return_menu)
 	multiplayer.server_disconnected.connect(_return_menu)
 	MainMenu.host_demand.connect(_on_host)
 	MainMenu.join_demand.connect(_on_join)
 	LobbyMenu.start_requested.connect(_on_start_requested)
-
-
-func _process(delta: float) -> void:
-	print(Network.VillainId)
 
 
 #On host pressed, instanciate multiplayer, + create Level in World node.
@@ -34,10 +30,7 @@ func _on_host() -> void:
 	if erreur != OK:
 		push_error("Impossible d'héberger : %s" % error_string(erreur))
 		return
-	# Seul le serveur ajoute le niveau, le NiveauSpawner le copie chez les clients
-	#World.add_child(LevelScene.instantiate(), true)
-	#MainMenuCLayer.hide()
-	_show_lobby()
+	ShowLobby()
  
 
 #On join pressed, join multiplayer game on choosen ip.
@@ -57,7 +50,7 @@ func _return_menu():
 
 
 #Hide MainMenu and show Lobby menu
-func _show_lobby() -> void:
+func ShowLobby() -> void:
 	MainMenuCLayer.hide()
 	LobbyMenuCLayer.show()
 	LobbyMenu.refresh()
@@ -71,16 +64,17 @@ func _unhandled_input(event: InputEvent) -> void:
 
 #On button start pressed.
 #Stop connection on Host, start game and spawn level in world.
+#Villain Id choosen here, method only called on server and not on client.
 func _on_start_requested() -> void:
 	if not multiplayer.is_server():
 		return
 	multiplayer.multiplayer_peer.refuse_new_connections = true
-	StartGame.rpc()
+	StartGame.rpc(Network.get_player_ids().pick_random())
 	World.add_child(LevelScene.instantiate(), true)
 
 
 #Start the game and define the villain player id.
 @rpc("authority", "call_local", "reliable")
-func StartGame() -> void:
-	Network.VillainId = Network.get_player_ids().pick_random()
+func StartGame(villainId : int) -> void:
+	Network.VillainId = villainId
 	LobbyMenuCLayer.hide()
