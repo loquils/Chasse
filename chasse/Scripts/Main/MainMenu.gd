@@ -9,9 +9,6 @@ extends Control
 signal host_demand
 signal join_demand(ip: String)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass
 
 #Trigger signal on host button pressed.
 func _on_host_button_pressed() -> void:
@@ -19,5 +16,5 @@ func _on_host_button_pressed() -> void:
 
 #Trigger signal on join button pressed.
 func _on_join_button_pressed() -> void:
-	var ip: String = IpEntry.text
+	var ip: String = IpEntry.text if IpEntry.text != "" else "127.0.0.1"
 	join_demand.emit(ip)

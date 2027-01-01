@@ -58,7 +58,7 @@ func ShowLobby() -> void:
 
 #Press escape to go back to menu
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not MainMenu.visible:
+	if event.is_action_pressed("ui_cancel") and not MainMenuCLayer.visible:
 		_return_menu()
 
 
