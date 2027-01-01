@@ -35,12 +35,12 @@ text = "Label"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MountMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=1888419158]
+[node name="HostMarginC" type="MarginContainer" parent="MainPanelC/MainMenuPanelC/MenuVBoxC" unique_id=1888419158]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 6
 
-[node name="MountButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/MountMarginC" unique_id=313940091]
+[node name="HostButton" type="Button" parent="MainPanelC/MainMenuPanelC/MenuVBoxC/HostMarginC" unique_id=313940091]
 layout_mode = 2
 text = "Héberger"
 
@@ -89,5 +89,5 @@ size_flags_vertical = 4
 layout_mode = 2
 text = "Quitter"
 
-[connection signal="pressed" from="MainPanelC/MainMenuPanelC/MenuVBoxC/MountMarginC/MountButton" to="." method="_on_mount_button_pressed"]
+[connection signal="pressed" from="MainPanelC/MainMenuPanelC/MenuVBoxC/HostMarginC/HostButton" to="." method="_on_host_button_pressed"]
 [connection signal="pressed" from="MainPanelC/MainMenuPanelC/MenuVBoxC/JoinHBoxC/JoinMarginC/JoinButton" to="." method="_on_join_button_pressed"]

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://da3heyl7tbs4h"]
+
+[ext_resource type="Script" uid="uid://w4dvbpe7ajx3" path="res://Scripts/Main/LobbyMenu.gd" id="1_84itu"]
+
+[node name="LobbyMenu" type="Control" unique_id=392831075]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_84itu")
+
+[node name="LobbyPanelC" type="PanelContainer" parent="." unique_id=1212399525]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxC" type="VBoxContainer" parent="LobbyPanelC" unique_id=96840261]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayersItemList" type="ItemList" parent="LobbyPanelC/VBoxC" unique_id=1411888493]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="LobbyPanelC/VBoxC" unique_id=1395963521]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Start"
+
+[connection signal="pressed" from="LobbyPanelC/VBoxC/StartButton" to="." method="_on_start_button_pressed"]

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c1stcd2susmmf"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_famvt"]
+size = Vector2(40, 40)
+
+[node name="Niveau" type="Node3D" unique_id=18870055]
+
+[node name="SolMeshInstance" type="MeshInstance3D" parent="." unique_id=632171040]
+mesh = SubResource("PlaneMesh_famvt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1801697477]
+transform = Transform3D(1, 0, 0, 0, 0.49999997, 0.86602545, 0, -0.86602545, 0.49999997, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=143887793]
+transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64278764, 0, 20, 15)

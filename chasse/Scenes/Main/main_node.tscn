@@ -2,10 +2,22 @@
 
 [ext_resource type="Script" uid="uid://doo33eblruibf" path="res://Scripts/Main/MainNode.gd" id="1_famvt"]
 [ext_resource type="PackedScene" uid="uid://cesw7rq6xu2a" path="res://Scenes/Main/main_menu.tscn" id="1_k6iib"]
+[ext_resource type="PackedScene" uid="uid://da3heyl7tbs4h" path="res://Scenes/Main/lobby_menu.tscn" id="3_phnjn"]
 
 [node name="MainNode" type="Node" unique_id=1755858734]
 script = ExtResource("1_famvt")
 
+[node name="World" type="Node" parent="." unique_id=325992378]
+
+[node name="LevelMultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1789978863]
+_spawnable_scenes = PackedStringArray("uid://c1stcd2susmmf")
+spawn_path = NodePath("../World")
+
 [node name="MainMenuCLayer" type="CanvasLayer" parent="." unique_id=762465722]
 
 [node name="MainMenu" parent="MainMenuCLayer" unique_id=56717962 instance=ExtResource("1_k6iib")]
+
+[node name="LobbyMenuCLayer" type="CanvasLayer" parent="." unique_id=523508184]
+visible = false
+
+[node name="LobbyMenu" parent="LobbyMenuCLayer" unique_id=392831075 instance=ExtResource("3_phnjn")]
