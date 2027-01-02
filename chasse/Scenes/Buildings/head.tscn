@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://ci6qoy22255b6" path="res://Scripts/Buildings/Head.gd" id="1_y5kue"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lb8h"]
+albedo_color = Color(0.2901961, 0, 0.9098039, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_6apem"]
+material = SubResource("StandardMaterial3D_0lb8h")
 size = Vector3(2, 2, 2)
 
 [sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6apem"]

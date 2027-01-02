@@ -8,6 +8,8 @@ extends Node3D
 @export var Health = 0
 @export var OwnerId = 0
 
+@export var Name = ""
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Health = MaxHealth

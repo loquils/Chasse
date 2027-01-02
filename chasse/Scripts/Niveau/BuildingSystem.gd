@@ -8,7 +8,7 @@ const HALF_GRID := 10
 
 #Building scenes definition.
 const BuildingScenes := {
-	"headquarters": preload("res://Scenes/Buildings/head.tscn"),
+	"head": preload("res://Scenes/Buildings/head.tscn"),
 	"wall": preload("res://Scenes/Buildings/wall.tscn"),
 	"turret": preload("res://Scenes/Buildings/turret.tscn"),
 }
@@ -60,6 +60,7 @@ func RequestBuild(type: String, cell: Vector2i) -> void:
 	if cell.x < -HALF_GRID or cell.x >= HALF_GRID or cell.y < -HALF_GRID or cell.y >= HALF_GRID:
 		return
 	if OccupiedCells.has(cell):
+		print("[Information] Occupied cell ...")
 		return
 	var building := BuildingMultiplayerSpawner.spawn({
 		"type": type,
@@ -68,10 +69,12 @@ func RequestBuild(type: String, cell: Vector2i) -> void:
 		})
 	OccupiedCells[cell] = building
 	building.tree_exited.connect(func(): OccupiedCells.erase(cell))
+	print("[Information] Building created : " + building.Name)
+
 
 #Runs on every peer.
 func CreateBuilding(data: Dictionary) -> Node:
 	var building: Building = BuildingScenes[data.type].instantiate()
 	building.position = Vector3(data.cell.x + 0.5, 0, data.cell.y + 0.5) * CELL_SIZE
-	building.owner_id = data.ownerId
+	building.OwnerId = data.ownerId
 	return building
