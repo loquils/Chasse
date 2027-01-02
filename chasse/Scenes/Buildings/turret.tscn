@@ -15,6 +15,11 @@ properties/1/path = NodePath(".:Level")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_buglo"]
+margin = 0.0
+height = 3.0
+radius = 0.7
+
 [node name="Turret" type="Node3D" unique_id=474179710]
 script = ExtResource("1_aefln")
 
@@ -23,3 +28,8 @@ mesh = SubResource("CylinderMesh_lpdle")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=165711158]
 replication_config = SubResource("SceneReplicationConfig_lpdle")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2045228033]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=403477585]
+shape = SubResource("CylinderShape3D_buglo")

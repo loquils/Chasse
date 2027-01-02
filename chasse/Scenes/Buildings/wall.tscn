@@ -13,6 +13,9 @@ properties/1/path = NodePath(".:Level")
 properties/1/spawn = true
 properties/1/replication_mode = 1
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_afcx7"]
+size = Vector3(2, 1.5, 2)
+
 [node name="Wall" type="Node3D" unique_id=518892026]
 script = ExtResource("1_afcx7")
 
@@ -22,3 +25,9 @@ mesh = SubResource("BoxMesh_buglo")
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=898742281]
 replication_config = SubResource("SceneReplicationConfig_xd3bf")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=922094472]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=595776345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+shape = SubResource("BoxShape3D_afcx7")
