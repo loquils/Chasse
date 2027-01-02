@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cn8h1r1ervkcm"]
+
+[ext_resource type="Script" uid="uid://ci6qoy22255b6" path="res://Scripts/Buildings/Head.gd" id="1_y5kue"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_6apem"]
+size = Vector3(2, 2, 2)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_6apem"]
+properties/0/path = NodePath(".:Health")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:Level")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Head" type="Node3D" unique_id=1208426070]
+script = ExtResource("1_y5kue")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1015377546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("BoxMesh_6apem")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1684070578]
+replication_config = SubResource("SceneReplicationConfig_6apem")

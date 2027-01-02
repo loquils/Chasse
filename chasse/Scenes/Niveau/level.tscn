@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c1stcd2susmmf"]
 
 [ext_resource type="Script" uid="uid://dclvh4raq6o7o" path="res://Scripts/Niveau/Level.gd" id="1_632dl"]
+[ext_resource type="Script" uid="uid://cr2qa4lnsxs6d" path="res://Scripts/Niveau/BuildingSystem.gd" id="2_vguat"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_famvt"]
 size = Vector2(40, 40)
@@ -21,3 +22,11 @@ transform = Transform3D(1, 0, 0, 0, 0.64278764, 0.76604444, 0, -0.76604444, 0.64
 
 [node name="PlayerMultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=299894141]
 spawn_path = NodePath("../Players")
+
+[node name="Buildings" type="Node" parent="." unique_id=952077173]
+
+[node name="BuildingMultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1976986670]
+spawn_path = NodePath("../Buildings")
+
+[node name="BuildingSystem" type="Node" parent="." unique_id=1540661289]
+script = ExtResource("2_vguat")

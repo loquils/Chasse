@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bjpojhw4kos2"]
+
+[ext_resource type="Script" uid="uid://xqpsmmoot1x4" path="res://Scripts/Buildings/Wall.gd" id="1_afcx7"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_buglo"]
+size = Vector3(2, 1.5, 2)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_xd3bf"]
+properties/0/path = NodePath(".:Health")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:Level")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Wall" type="Node3D" unique_id=518892026]
+script = ExtResource("1_afcx7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1465505504]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("BoxMesh_buglo")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=898742281]
+replication_config = SubResource("SceneReplicationConfig_xd3bf")
